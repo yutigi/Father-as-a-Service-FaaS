@@ -22,7 +22,6 @@ $Src = Join-Path $PSScriptRoot 'SKILL.md'
 
 if (-not (Test-Path -LiteralPath $Src -PathType Leaf)) {
     Write-Error "SKILL.md not found next to install.ps1 ($Src)"
-    exit 1
 }
 
 function Install-To([string]$Base) {
