@@ -108,7 +108,7 @@ flowchart TD
 
 ## Installation
 
-Run `./install.sh` from the repository, or copy this file into a directory named `por-mueng` at one of these locations:
+Run `./install.sh` (macOS/Linux) or `.\install.ps1` (Windows) from the repository, or copy this file into a directory named `por-mueng` at one of these locations:
 
 | Agent | User scope | Project scope |
 |---|---|---|

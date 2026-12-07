@@ -22,21 +22,33 @@ AI Agent Skill สำหรับโปรแกรมเมอร์ที่�
 
 ### ติดตั้งด้วยสคริปต์
 
+**macOS / Linux**
+
 ```bash
 git clone https://github.com/yutigi/Father-as-a-Service-FaaS.git por-mueng
 cd por-mueng
 ./install.sh
 ```
 
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/yutigi/Father-as-a-Service-FaaS.git por-mueng
+cd por-mueng
+.\install.ps1
+```
+
 ค่าเริ่มต้นจะติดตั้งให้ทั้ง Claude Code และ Codex แบบ user scope (ใช้ได้ทุกโปรเจกต์)
 
-| คำสั่ง | ผลลัพธ์ |
-|---|---|
-| `./install.sh` | ติดตั้งทั้ง Claude Code และ Codex |
-| `./install.sh claude` | ติดตั้งให้ Claude Code เท่านั้น |
-| `./install.sh codex` | ติดตั้งให้ Codex เท่านั้น |
-| `./install.sh all --project` | ติดตั้งลงโปรเจกต์ปัจจุบัน (commit เข้า repo ให้ทีมใช้ร่วมกันได้) |
-| `./install.sh --force` | เขียนทับของเดิมโดยไม่ถาม |
+| sh | PowerShell | ผลลัพธ์ |
+|---|---|---|
+| `./install.sh` | `.\install.ps1` | ติดตั้งทั้ง Claude Code และ Codex |
+| `./install.sh claude` | `.\install.ps1 claude` | ติดตั้งให้ Claude Code เท่านั้น |
+| `./install.sh codex` | `.\install.ps1 codex` | ติดตั้งให้ Codex เท่านั้น |
+| `./install.sh all --project` | `.\install.ps1 all -Project` | ติดตั้งลงโปรเจกต์ปัจจุบัน (commit เข้า repo ให้ทีมใช้ร่วมกันได้) |
+| `./install.sh --force` | `.\install.ps1 -Force` | เขียนทับของเดิมโดยไม่ถาม |
+
+> ถ้า PowerShell ไม่ยอมรันสคริปต์ ให้เรียกแบบข้าม policy ครั้งเดียว: `powershell -ExecutionPolicy Bypass -File .\install.ps1`
 
 ### ติดตั้งเอง
 
@@ -51,6 +63,12 @@ cd por-mueng
 mkdir -p ~/.claude/skills/por-mueng
 curl -fsSL https://raw.githubusercontent.com/yutigi/Father-as-a-Service-FaaS/main/SKILL.md \
   -o ~/.claude/skills/por-mueng/SKILL.md
+```
+
+```powershell
+$dest = "$HOME\.claude\skills\por-mueng"
+New-Item -ItemType Directory -Force -Path $dest | Out-Null
+Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/yutigi/Father-as-a-Service-FaaS/main/SKILL.md' -OutFile "$dest\SKILL.md"
 ```
 
 ### เรียกใช้
@@ -109,7 +127,8 @@ flowchart TD
 por-mueng/
 ├── README.md
 ├── SKILL.md
-└── install.sh
+├── install.sh     # macOS / Linux
+└── install.ps1    # Windows / PowerShell
 ```
 
 ## FAQ
