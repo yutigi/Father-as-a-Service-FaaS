@@ -16,19 +16,55 @@ AI Agent Skill สำหรับโปรแกรมเมอร์ที่�
 - ขี้เกียจเขียน Unit Test — ให้พ่อมึงทำ
 - วันศุกร์เย็นแล้วมี Ticket ใหม่ — ให้พ่อมึงทำ
 
-## Quick Start
+## Installation
 
-1. ดาวน์โหลด [SKILL.md](./SKILL.md)
-2. นำไฟล์ไปไว้ในโฟลเดอร์ Skills ของ Coding Agent ที่รองรับรูปแบบ SKILL.md โดยใช้ชื่อโฟลเดอร์ `por-mueng`
-3. เปิด Agent ในโปรเจกต์ที่ต้องการทำงาน แล้วเรียกใช้ Skill ตามวิธีที่ Agent รองรับ
+พ่อมึงเป็น skill ตามมาตรฐาน [Agent Skills](https://agentskills.io) (โฟลเดอร์ที่มี `SKILL.md`) ใช้ได้กับ agent ที่รองรับมาตรฐานนี้ เช่น Claude Code และ Codex
 
-```text
-/พ่อมึง แก้ bug ทั้งหมดใน authentication module
+### ติดตั้งด้วยสคริปต์
+
+```bash
+git clone https://github.com/yutigi/-Father-as-a-Service-FaaS-.git por-mueng
+cd por-mueng
+./install.sh
 ```
 
-หรือเรียกด้วยชื่อทางเทคนิค `por-mueng` หาก Agent ไม่รองรับ alias ภาษาไทย
+ค่าเริ่มต้นจะติดตั้งให้ทั้ง Claude Code และ Codex แบบ user scope (ใช้ได้ทุกโปรเจกต์)
 
-> การรองรับ `/พ่อมึง` และ `$พ่อมึง` ขึ้นอยู่กับ Agent และการตั้งค่า alias ของแต่ละระบบ ยังไม่ได้ทดสอบความเข้ากันได้จริง
+| คำสั่ง | ผลลัพธ์ |
+|---|---|
+| `./install.sh` | ติดตั้งทั้ง Claude Code และ Codex |
+| `./install.sh claude` | ติดตั้งให้ Claude Code เท่านั้น |
+| `./install.sh codex` | ติดตั้งให้ Codex เท่านั้น |
+| `./install.sh all --project` | ติดตั้งลงโปรเจกต์ปัจจุบัน (commit เข้า repo ให้ทีมใช้ร่วมกันได้) |
+| `./install.sh --force` | เขียนทับของเดิมโดยไม่ถาม |
+
+### ติดตั้งเอง
+
+คัดลอก `SKILL.md` ไปไว้ในโฟลเดอร์ `por-mueng/` ตามตำแหน่งของ agent ที่ใช้
+
+| Agent | User scope | Project scope |
+|---|---|---|
+| Claude Code | `~/.claude/skills/por-mueng/SKILL.md` | `.claude/skills/por-mueng/SKILL.md` |
+| Codex | `~/.agents/skills/por-mueng/SKILL.md` | `.agents/skills/por-mueng/SKILL.md` |
+
+```bash
+mkdir -p ~/.claude/skills/por-mueng
+curl -fsSL https://raw.githubusercontent.com/yutigi/-Father-as-a-Service-FaaS-/main/SKILL.md \
+  -o ~/.claude/skills/por-mueng/SKILL.md
+```
+
+### เรียกใช้
+
+เปิด agent ใหม่ในโปรเจกต์ที่ต้องการ แล้วเรียก skill
+
+```text
+/por-mueng แก้ bug ทั้งหมดใน authentication module
+```
+
+- **Claude Code** — skill จะกลายเป็น slash command `/por-mueng` อัตโนมัติ เช็กว่าโหลดแล้วด้วย `/skills`
+- **Codex** — พิมพ์ `$` เพื่อ mention skill หรือใช้ `/skills` เพื่อดูรายการ
+
+> `/พ่อมึง` และ `$พ่อมึง` ใช้ได้เฉพาะ agent ที่รองรับ alias ภาษาไทย ถ้าไม่ขึ้นให้เรียก `por-mueng` แทน และนอกจากการเรียกตรงๆ agent ยังเลือก skill นี้เองได้เมื่องานตรงกับ `description`
 
 ## Usage Examples
 
@@ -72,7 +108,8 @@ flowchart TD
 ```text
 por-mueng/
 ├── README.md
-└── SKILL.md
+├── SKILL.md
+└── install.sh
 ```
 
 ## FAQ

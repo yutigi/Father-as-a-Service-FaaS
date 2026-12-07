@@ -106,9 +106,16 @@ flowchart TD
 | Excuse Tolerance | 0% |
 | Responsibility | พ่อรับเอง |
 
-## Installation Note
+## Installation
 
-Place this file in a skill directory named `por-mueng` according to your coding agent's skill installation instructions. Configure `/พ่อมึง` or `$พ่อมึง` as an alias if supported. Exact invocation syntax depends on the agent. This specification has not been tested on a live coding agent.
+Run `./install.sh` from the repository, or copy this file into a directory named `por-mueng` at one of these locations:
+
+| Agent | User scope | Project scope |
+|---|---|---|
+| Claude Code | `~/.claude/skills/por-mueng/SKILL.md` | `.claude/skills/por-mueng/SKILL.md` |
+| Codex | `~/.agents/skills/por-mueng/SKILL.md` | `.agents/skills/por-mueng/SKILL.md` |
+
+Invoke as `/por-mueng`. Configure `/พ่อมึง` or `$พ่อมึง` as an alias if the agent supports it. Exact invocation syntax depends on the agent.
 
 ---
 
