@@ -23,7 +23,7 @@ AI Agent Skill สำหรับโปรแกรมเมอร์ที่�
 ### ติดตั้งด้วยสคริปต์
 
 ```bash
-git clone https://github.com/yutigi/-Father-as-a-Service-FaaS-.git por-mueng
+git clone https://github.com/yutigi/Father-as-a-Service-FaaS.git por-mueng
 cd por-mueng
 ./install.sh
 ```
@@ -49,7 +49,7 @@ cd por-mueng
 
 ```bash
 mkdir -p ~/.claude/skills/por-mueng
-curl -fsSL https://raw.githubusercontent.com/yutigi/-Father-as-a-Service-FaaS-/main/SKILL.md \
+curl -fsSL https://raw.githubusercontent.com/yutigi/Father-as-a-Service-FaaS/main/SKILL.md \
   -o ~/.claude/skills/por-mueng/SKILL.md
 ```
 
